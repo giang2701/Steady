@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-bg-main: var(--bg-main);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-400: #94A3B8;
+  --color-slate-600: #475569;
+  --color-slate-900: #0F172A;
+  
+  --color-indigo-50: #EEF2FF;
+  --color-indigo-100: #E0E7FF;
+  --color-indigo-200: #C7D2FE;
+  --color-indigo-400: #818CF8;
+  --color-indigo-500: #6366F1;
+  --color-indigo-600: #4F46E5;
+  --color-indigo-700: #4338CA;
+  
+  --color-emerald-50: #ECFDF5;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-500: #10B981;
+  --color-emerald-700: #047857;
+}
+
+:root {
+  --bg-main: #F9FAFB;
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #94A3B8;
+}
+
+.dark {
+  --bg-main: #0F1117;
+  --card-bg: #1A1D27;
+  --card-border: #2D3343;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --day-hover: #242936;
+  --day-bg: #1F232D;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-bg-main text-text-primary antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply bg-card-bg border border-card-border rounded-[32px] p-6 shadow-xl shadow-black/20 transition-all;
+  }
+  
+  .bento-header {
+    @apply text-xs font-bold uppercase tracking-widest text-text-secondary mb-2 block;
+  }
+
+  .calendar-day-base {
+    @apply aspect-square rounded-xl md:rounded-2xl flex items-center justify-center text-xs md:text-sm relative z-0 transition-all duration-200;
+  }
+
+  .glass-card {
+    @apply bg-white/70 dark:bg-card-bg/70 backdrop-blur-md border border-white/20 dark:border-white/5;
+  }
+
+  .badge-glow {
+    @apply relative after:absolute after:inset-0 after:rounded-full after:blur-md after:opacity-50 dark:after:opacity-30;
+  }
+}
+
+@keyframes badge-appear {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-pop {
+  animation: badge-appear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
